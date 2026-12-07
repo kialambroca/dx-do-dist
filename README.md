@@ -56,7 +56,7 @@ dx-do [--config=<alias|path>] <command-group> <command> <parameter>=<value>...
 #### Output
 
 ```
-ℹ  info      dx-do v9.3.0 on node v26.3.0 on linux-x64 via node (ssl: 1.1.0)
+ℹ  info      dx-do v9.4.0 on node v26.3.0 on linux-x64 via node (ssl: 1.1.0)
 ⚠  warning   Not loading configuration
 ✖  error     Usage: dx-do --option[=value]... <command-group> <command> <command-param>=<value>...
 ⚠  warning   no tenant profile configured — run 'dx-do config create alias=default gatewayHost=... userToken=... cohortId=...'
@@ -265,12 +265,13 @@ dx-do [--config=<alias|path>] <command-group> <command> <parameter>=<value>...
 ⤜ configuration.....................................: explains configuration
 ⤜ custom-situations.................................: explains situations as alarm clusters, the filter / root-cause / clustering parts of a custom situation policy, the dry-run preview flow, and why an update replaces the policy id.
 ⤜ dashboard.........................................: explains dashboard command setup.
+⤜ demo-users........................................: explains demo users: throwaway logins and their agent identity for demos and videos, their files, lifetime and cleanup.
 ⤜ inventorize.......................................: explains inventorize (Topology Creator) rules: when to create one, the sourceName matching dialect, folders and nesting, external IDs, and the JEXL context for custom attributes.
 ⤜ metric-types......................................: explains numericMetricType and enumMetricType for 'nass register-metric' and 'nass report-metric-value', and how count, merges and read-back work when writing datapoints.
 ⤜ slis..............................................: explains the SLI group / SLI / SLO / alert model and how to drive it with the sli commands.
 ⤜ ticket-enrichment.................................: explains the ITSM channel prerequisite, the two field catalogs on either side of a map, and why the alarm type decides which alarm fields a rule may use.
 ⤜ time-formats......................................: explains time formats for 'metric data' and 'agent get-trace-sumaries'.
-⤜ ui................................................: Explains `dx-do ui start` — the browser-based visual query builder for TAS / NASSQL / Metrics-Metadata queries.
+⤜ ui................................................: Explains `dx-do ui start` — the dx-do web UI: query editors for TAS / NASSQL / Metrics-Metadata, Explore, Inventorize, Service Diagnostics, SLIs and Topology Art.
 ⤜ user-groups.......................................: explains user groups, roles and access (who holds what), and how to change them with the auth commands.
 ```
 #### alert
@@ -402,6 +403,21 @@ dx-do [--config=<alias|path>] <command-group> <command> <parameter>=<value>...
 ⤜ list-users........................................: lists user accounts for the tenant
 ⤜ user-search.......................................: searches for users
 ⤜ validate-configuration-keys.......................: validates keys
+```
+##### Demo users
+```auth
+⤜ list-demo-users...................................: lists the demo logins (DXDO-DEMO-*) with their lifetime and local files
+⤜ provision-demo-user...............................: creates or refreshes a demo login and its agent service account, writing a profile and a login file (dry-run by default)
+⤜ teardown-demo-user................................: removes a demo login, its service account and its files (dry-run by default)
+```
+##### Person accounts
+```auth
+⤜ create-user.......................................: creates a person account with a password you type (asks you to confirm the user name)
+⤜ delete-user.......................................: deletes a person account (asks you to confirm the user name)
+⤜ disable-user......................................: disables a person account so it cannot sign in (asks you to confirm the user name)
+⤜ enable-user.......................................: re-enables a disabled person account (asks you to confirm the user name)
+⤜ reset-user-password...............................: mails a person the platform's forgot-password link (asks you to confirm the user name)
+⤜ set-user-password.................................: sets a person account's password from a hidden prompt (asks you to confirm the user name)
 ```
 ##### Service accounts
 ```auth
@@ -795,6 +811,7 @@ dx-do [--config=<alias|path>] <command-group> <command> <parameter>=<value>...
 #### sli
 ##### General
 ```sli
+⤜ analyze...........................................: replays an SLI and its SLO from the stored series: per bound service, intervals met and missed, compliance, error budget, and what a proposed target, objective, window or interval would do
 ⤜ export............................................: exports a single SLI group to a raw, re-importable JSON file (or stdout)
 ⤜ filter-test.......................................: read-only filter workbench: lists the filterable metric attributes for services and previews what a filter combination matches
 ⤜ import............................................: imports a raw SLI group export into the tenant, substituting ${serviceName} and binding it to serviceName (dry-run by default)
@@ -894,7 +911,7 @@ dx-do [--config=<alias|path>] <command-group> <command> <parameter>=<value>...
 ```
 #### ui
 ```ui
-⤜ start.............................................: Start the dx-do query builder UI (React) server (Fastify + MCP) and open the browser
+⤜ start.............................................: Start the dx-do web UI server (Fastify + MCP) and open the browser
 ```
 #### apm-universe
 ```apm-universe

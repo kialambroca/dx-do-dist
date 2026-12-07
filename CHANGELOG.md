@@ -1,3 +1,79 @@
+## 9.4.0 (2026-12-07)
+
+### 🚀 Features
+
+- **analytics:** SLO replay core for sli analyze
+- **cli:** sli analyze replays an SLI and its SLO from stored data
+- **cli,corpus,util:** help demo-users and the people-only person-account commands (#2030, #2027)
+- **cli,session-core:** demo users — provision, teardown, list and the 72 h sweep (#2028, #2029)
+- **client:** flow-map cards sized to their content, heights pulled toward neighbours
+- **client:** person user accounts and the basic-auth sign-in gate
+- **client,corpus:** collapse a flow-map group into one card, its edges merged and counted
+- **client,corpus:** kpi tile kind — today against yesterday and last week, judged in words
+- **client,session-core:** kpi tiles for SLOs — compliance against the target
+- **client,session-core:** sli queries show ratio SLIs in percent
+- **mcp:** sli_analyze tool, help slis and lexicon for sli analyze
+- **presentations:** double-click a service in the mockup to open its details drawer
+- **presentations:** list every objective in the mockup's details drawer
+- **presentations:** lead the mockup's scope buttons with the area, then the owner
+- **session-core:** SLI group reads and the analysis request in the analytics contract
+- **ui:** Explore's Open… and workspace lists show the most recently changed first; titles open
+- **ui:** SLIs page — how an SLI is calculated and how its SLO evaluates it
+- **ui:** name the page and tenant in the browser tab title
+
+### 🩹 Fixes
+
+- **cli:** accept not_equals in SLI filters and list it in the help
+- **client:** custom dropdown options with a comma survive build and describe
+- **client:** kpi tiles read the last 24 h against the 24 h before
+- **client:** drop a leading * from ASM monitor names in asm-to-synthetics
+- **client:** drop every * of an ASM monitor name in asm-to-synthetics
+- **client,cli:** demo login URL is the tenant sign-in page
+- **deps:** clear bun audit (cross-spawn, minimatch, glob, react-router)
+- **harness:** seed-logs reads log query's ISO timestamps
+- **ui:** mark an SLI group the platform reports a problem with by a red dot
+
+### 💅 Refactors
+
+- **mcp,corpus,cli:** tenant survey is for people, not agents
+
+### 📖 Documentation
+
+- map of the agentic dx-do dashboard set for 9.3.0
+- the prompt behind the 9.3.0 dashboard-set map
+- **cli,corpus:** a Power User demo agent cannot delete the log metrics it creates
+- **cli,corpus:** one SLI group for twin deployments, and when to keep them apart
+- **corpus:** hourly response-time averages route to metric_roll_up again
+- **corpus:** KPI tiles are for SLOs; SLIs without an SLO stay graphs
+- **corpus:** monitor-name punctuation in synthetics metric paths
+- **corpus,client:** offer SLO tiles in the dashboard cookbooks; ${name:text} in a tile's service
+- **presentations:** check in the operationalizing-services mockup and serve it locally
+- **presentations:** reconcile the operationalizing-services outline with the deck
+- **presentations:** agent guide for the operationalizing-services deck and mockup
+- **presentations:** add CMDB mapping to the operationalizing-services outline
+- **presentations:** re-read the deck before publishing it
+- **sli:** how SLI ops compute from raw metrics, measured on planted gauges
+- **sli:** an SLI of type Health is capped at 100
+- **training:** termcaster storyboards become the explore video source
+- **training:** log alarms video, outline and storyboard
+- **training:** log alarms video, scroll to Configure Thresholds
+- **training:** log alarms video cleans up after every capture
+- **training:** log metrics video with agentic dx-do, outline and measurements
+- **training:** bug 1542 repro storyboard and sender; log metrics video on hold
+- **ui:** describe dx-do ui as the dx-do web UI, not a query builder
+
+### ✅ Tests
+
+- **cli:** count sli analyze among the projected sli reads
+- **harness:** the SLI-groups case accepts the tenant survey as a route
+- **harness:** round S2 — SLO tiles reach the dashboard set
+- **service:** poll the diagnostics read in the live property-coverage test
+
+### ❤️ Thank You
+
+- z
+- zoobroker
+
 ## 9.3.0 (2026-11-23)
 
 ### 🚀 Features
